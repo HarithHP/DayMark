@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --dm-bg: #f4f6f9;
+    --dm-desk: linear-gradient(135deg, #f7f8fb 0%, #eef2f7 100%);
+    --dm-paper: #ffffff;
+    --dm-paper-alt: #f6f8fb;
+    --dm-ink: #0b1628;
+    --dm-ink-muted: #5a6578;
+    --dm-navy: #082340;
+    --dm-navy-hover: #0e355e;
+    --dm-gold: #c9a46a;
+    --dm-gold-deep: #9c7438;
+    --dm-border: rgba(8, 35, 64, 0.09);
+    --dm-spine: linear-gradient(
+      90deg,
+      rgba(8, 35, 64, 0.01) 0%,
+      rgba(8, 35, 64, 0.09) 46%,
+      rgba(8, 35, 64, 0.14) 50%,
+      rgba(8, 35, 64, 0.09) 54%,
+      rgba(8, 35, 64, 0.01) 100%
+    );
+    --dm-glass: rgba(255, 255, 255, 0.85);
+    --dm-shadow:
+      0 22px 55px -16px rgba(8, 35, 64, 0.14),
+      0 4px 16px -4px rgba(8, 35, 64, 0.06);
+  }
+
+  .dark {
+    --dm-bg: #060913;
+    --dm-desk: linear-gradient(135deg, #070b14 0%, #0b1222 100%);
+    --dm-paper: #0e1422;
+    --dm-paper-alt: #141c2e;
+    --dm-ink: #f1f5f9;
+    --dm-ink-muted: #94a3b8;
+    --dm-navy: #143663;
+    --dm-navy-hover: #1b4680;
+    --dm-gold: #d4b078;
+    --dm-gold-deep: #c9a46a;
+    --dm-border: rgba(148, 163, 184, 0.12);
+    --dm-spine: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.1) 0%,
+      rgba(0, 0, 0, 0.55) 48%,
+      rgba(201, 164, 106, 0.22) 50%,
+      rgba(0, 0, 0, 0.55) 52%,
+      rgba(0, 0, 0, 0.1) 100%
+    );
+    --dm-glass: rgba(16, 23, 38, 0.84);
+    --dm-shadow:
+      0 28px 65px -16px rgba(0, 0, 0, 0.72),
+      0 0 0 1px rgba(255, 255, 255, 0.04);
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: transparent;
+    color: var(--dm-ink);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    transition: color 0.25s ease;
+  }
+}
+
+.font-serif-book {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.paper-grain {
+  background-color: var(--dm-paper);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.book-shadow {
+  box-shadow: var(--dm-shadow);
+}
+
+/* Clean stacked paper edge without dark outer frame */
+.book-pages-stack {
+  box-shadow:
+    var(--dm-shadow),
+    -4px 0 0 -1px var(--dm-paper-alt),
+    -5px 0 0 -1px var(--dm-border),
+    4px 0 0 -1px var(--dm-paper-alt),
+    5px 0 0 -1px var(--dm-border);
+}
+
+/* Skeleton shimmer */
+@keyframes dm-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--dm-paper-alt) 25%,
+    rgba(201, 164, 106, 0.14) 50%,
+    var(--dm-paper-alt) 75%
+  );
+  background-size: 200% 100%;
+  animation: dm-shimmer 1.5s infinite linear;
+}
+
+/* Smooth circular View Transition for Theme Toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.32);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
