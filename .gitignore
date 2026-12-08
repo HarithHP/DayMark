@@ -1,0 +1,60 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Build outputs & TypeScript caches
+dist/
+build/
+out/
+*.tsbuildinfo
+.vite/
+.vite-temp/
+
+# Environment variables & secrets (keep templates)
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+credentials.json
+service-account*.json
+
+# DayMark local data, encrypted vault blobs, & atomic write temp/backup files
+.daymark/
+vault_blobs/
+.backups/
+*.tmp
+*.bak
+
+# Logs & runtime
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.pid
+*.seed
+
+# Test coverage & caches
+coverage/
+.nyc_output/
+.eslintcache
+.cache/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
